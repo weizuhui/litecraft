@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="陈屿 / yuverse — 全栈工程师、独立开发者的个人主页。示例占位内容，可直接替换。">
+<title>yuverse — 陈屿 · 全栈工程师 / 独立开发者</title>
+<style>
+  :root{
+    --bg:#fff8fb;
+    --panel:#ffffff;
+    --panel-2:#fff2f7;
+    --border:#f1dfe8;
+    --border-hi:#e3c1d4;
+    --text:#332b36;
+    --dim:#60535f;
+    --muted:#938594;
+    --pink:#cf437c;
+    --pink-soft:#f9dce9;
+    --leaf:#4f8b5d;
+    --cyan:#2f7fa8;
+    --purple:#9663ac;
+    --amber:#b07835;
+    --red:#e2778a;
+    --shadow:0 8px 28px rgba(163,96,131,.11);
+    --shadow-hi:0 16px 38px rgba(163,96,131,.18);
+    --mono:ui-monospace,"SFMono-Regular","JetBrains Mono","Cascadia Code",Consolas,"Liberation Mono",Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --radius:10px;
+    --ease:cubic-bezier(.22,.7,.25,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--sans);line-height:1.7;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body.no-scroll{overflow:hidden}
+  ::selection{background:var(--pink-soft);color:var(--text)}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:4px}
+  .mono{font-family:var(--mono)}
+  #mc-scene{
+    position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none;
+    image-rendering:crisp-edges;image-rendering:pixelated;
+  }
+  .scene-veil{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(ellipse at 50% 38%,rgba(255,252,253,.34) 0%,transparent 72%),
+      linear-gradient(180deg,rgba(255,250,252,.74) 0%,rgba(255,250,252,.60) 38%,rgba(255,250,252,.40) 70%,rgba(255,250,252,.10) 100%);
+    transition:opacity .9s linear;
+  }
+  main h1,main h2,main h3,main p,main .fact,main .tl-desc,main .note,footer{text-shadow:0 1px 2px rgba(255,255,255,.9)}
+
+  /* ---------- layout ---------- */
+  .layout{position:relative;z-index:1;display:grid;grid-template-columns:266px minmax(0,1fr);max-width:1440px;margin:0 auto}
+  .sidebar{
+    position:sticky;top:0;height:100vh;padding:38px 26px 26px;
+    border-right:1px solid var(--border);
+    display:flex;flex-direction:column;gap:30px;
+    background:linear-gradient(180deg,rgba(255,251,253,.94),rgba(255,248,251,.82));
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:38px;height:38px;flex:none;border:1px solid var(--pink);border-radius:9px;
+    display:grid;place-items:center;font-family:var(--mono);font-size:15px;font-weight:700;
+    color:#fff;background:var(--pink);box-shadow:0 6px 18px rgba(207,67,124,.22);
+  }
+  .brand-name{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.02em}
+  .brand-handle{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:-3px}
+  .status{
+    display:inline-flex;align-items:center;gap:9px;width:max-content;
+    padding:7px 12px;border:1px solid rgba(207,67,124,.24);border-radius:999px;
+    background:rgba(207,67,124,.07);font-family:var(--mono);font-size:11px;color:var(--pink);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(207,67,124,.14);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(207,67,124,0)}}
+  .nav-label{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav a{
+    display:flex;align-items:center;gap:12px;padding:8px 11px;border-radius:7px;
+    font-size:13.5px;color:var(--muted);border-left:2px solid transparent;
+    transition:color .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease);
+  }
+  .nav a span.num{font-family:var(--mono);font-size:10.5px;color:#b7a6b5;min-width:18px}
+  .nav a:hover{color:var(--text);background:rgba(207,67,124,.05)}
+  .nav a.active{color:var(--pink);background:rgba(207,67,124,.085);border-left-color:var(--pink)}
+  .nav a.active span.num{color:var(--pink)}
+  .cmdk-trigger{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:7px;
+    background:rgba(255,255,255,.7);font-family:var(--mono);font-size:11px;color:var(--muted);
+    transition:color .18s var(--ease),border-color .18s var(--ease),transform .18s var(--ease);
+  }
+  .cmdk-trigger:hover{border-color:var(--border-hi);color:var(--text);transform:translateY(-1px)}
+  kbd{font-family:var(--mono);font-size:10px;border:1px solid var(--border-hi);border-radius:4px;padding:1px 5px;color:var(--dim);background:#fff}
+  .side-bottom{margin-top:auto;display:flex;flex-direction:column;gap:16px}
+  .socials{display:flex;gap:8px;flex-wrap:wrap}
+  .socials a{
+    width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--border);
+    border-radius:7px;color:var(--muted);background:rgba(255,255,255,.75);
+    transition:color .18s var(--ease),border-color .18s var(--ease),transform .18s var(--ease);
+    font-family:var(--mono);font-size:13px;
+  }
+  .socials a:hover{color:var(--pink);border-color:rgba(207,67,124,.42);transform:translateY(-2px)}
+  .side-foot{font-family:var(--mono);font-size:10.5px;color:#a496a5;line-height:1.9}
+  .side-foot b{color:var(--dim);font-weight:400}
+
+  /* ---------- main ---------- */
+  main{min-width:0}
+  section{padding:88px clamp(24px,6vw,86px);border-bottom:1px solid var(--border);scroll-margin-top:0}
+  .inner{max-width:940px;margin:0 auto}
+  .sec-head{display:flex;align-items:flex-end;gap:18px;margin-bottom:38px}
+  .sec-index{font-family:var(--mono);font-size:12px;color:var(--pink);opacity:.8;padding-bottom:8px}
+  .sec-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+  h2{margin:2px 0 0;font-size:clamp(24px,3vw,32px);font-weight:650;letter-spacing:-.02em}
+  .sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border-hi),transparent);margin-bottom:12px}
+
+  /* hero */
+  #home{padding-top:clamp(76px,10vw,126px);padding-bottom:96px;border-bottom:1px solid var(--border)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:54px;align-items:center}
+  .hello{font-family:var(--mono);font-size:12px;color:var(--pink);letter-spacing:.1em;margin-bottom:22px}
+  .hello::before{content:"// ";color:var(--muted)}
+  h1{font-size:clamp(38px,5.6vw,66px);line-height:1.12;letter-spacing:-.045em;margin:0 0 20px;font-weight:700}
+  h1 .accent{color:var(--pink)}
+  .hero-sub{font-size:16px;color:var(--dim);max-width:440px;margin:0 0 30px;line-height:1.85}
+  .hero-sub strong{color:var(--text);font-weight:600}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:8px;
+    font-family:var(--mono);font-size:12.5px;border:1px solid var(--border-hi);
+    background:rgba(255,255,255,.85);color:var(--text);
+    transition:transform .2s var(--ease),box-shadow .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease);
+    white-space:nowrap;
+  }
+  .btn.primary{background:var(--pink);color:#fff;border-color:var(--pink);font-weight:700;box-shadow:0 8px 20px rgba(207,67,124,.2)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(207,67,124,.3)}
+  .btn.ghost:hover{color:var(--pink);border-color:var(--pink);transform:translateY(-2px)}
+  .hero-meta{display:flex;gap:26px;margin-top:44px;padding-top:22px;border-top:1px solid var(--border);flex-wrap:wrap}
+  .hero-meta div{font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .hero-meta b{display:block;font-size:19px;color:var(--text);font-weight:600;margin-bottom:2px}
+
+  /* terminal — light, still terminal */
+  .term{
+    border:1px solid var(--border-hi);border-radius:12px;overflow:hidden;
+    background:rgba(255,253,254,.97);box-shadow:var(--shadow-hi);
+  }
+  .term-bar{display:flex;align-items:center;gap:7px;padding:12px 15px;border-bottom:1px solid var(--border);background:#fff1f6}
+  .term-bar i{width:10px;height:10px;border-radius:50%;display:block}
+  .term-bar i:nth-child(1){background:#e2778a} .term-bar i:nth-child(2){background:#e8bc63} .term-bar i:nth-child(3){background:#7fbf8a}
+  .term-bar span{margin:auto;font-family:var(--mono);font-size:10.5px;color:var(--muted);padding-right:44px}
+  .term-body{padding:20px 18px 22px;font-family:var(--mono);font-size:12.5px;line-height:2.05;min-height:262px}
+  .term-body .l{white-space:pre-wrap;word-break:break-word}
+  .prompt{color:var(--pink)} .path{color:var(--cyan)} .cmd{color:var(--text)}
+  .out{color:var(--dim)} .key{color:var(--purple)} .str{color:#a8632f} .cmt{color:#a496a5}
+  .caret{display:inline-block;width:8px;height:14px;background:var(--pink);vertical-align:-2px;animation:blink 1.05s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:44px;align-items:start}
+  .about-text p{color:var(--dim);font-size:15px;margin:0 0 16px;line-height:1.95}
+  .about-text p strong{color:var(--text);font-weight:600}
+  code{font-family:var(--mono);font-size:.88em;color:var(--cyan);background:rgba(47,127,168,.09);padding:2px 6px;border-radius:4px}
+  .fact-card{border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);padding:6px 20px;box-shadow:var(--shadow)}
+  .fact{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--border);font-size:13px}
+  .fact:last-child{border-bottom:0}
+  .fact .k{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .fact .v{color:var(--text);text-align:right;font-family:var(--mono);font-size:12px}
+  .fact .v.g{color:var(--pink)}
+
+  /* stack */
+  .stack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+  .stack-card{border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);padding:20px;box-shadow:var(--shadow);transition:transform .22s var(--ease),border-color .22s var(--ease)}
+  .stack-card:hover{border-color:var(--border-hi);transform:translateY(-3px)}
+  .stack-card h3{margin:0 0 16px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .stack-card h3::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--pink)}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{
+    font-family:var(--mono);font-size:11.5px;padding:5px 10px;border-radius:6px;
+    border:1px solid var(--border);background:var(--panel-2);color:var(--dim);transition:color .16s,border-color .16s;
+  }
+  .tag:hover{color:var(--text);border-color:var(--border-hi)}
+
+  /* projects */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+  .filter{
+    font-family:var(--mono);font-size:11.5px;padding:7px 14px;border-radius:999px;
+    border:1px solid var(--border);background:rgba(255,255,255,.8);color:var(--muted);
+    transition:color .18s var(--ease),border-color .18s var(--ease),transform .18s var(--ease);
+  }
+  .filter:hover{color:var(--text);border-color:var(--border-hi);transform:translateY(-1px)}
+  .filter.on{color:#fff;background:var(--pink);border-color:var(--pink);font-weight:700}
+  .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .proj{
+    position:relative;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);
+    background:var(--panel);padding:22px;box-shadow:var(--shadow);
+    transition:transform .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease);
+  }
+  .proj::before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:2px;background:linear-gradient(90deg,var(--pink),transparent);opacity:0;transition:opacity .22s}
+  .proj:hover{transform:translateY(-4px);border-color:var(--border-hi);box-shadow:var(--shadow-hi)}
+  .proj:hover::before{opacity:1}
+  .proj-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .proj-name{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:9px}
+  .proj-name .ico{color:var(--pink);font-size:15px}
+  .proj-star{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+  .proj-desc{font-size:13px;color:var(--muted);line-height:1.8;min-height:47px;margin:0 0 18px}
+  .proj-foot{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+  .lang-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+  .proj-tags{margin-left:auto;display:flex;gap:6px}
+  .tag-mini{font-size:10px;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:1px 6px;background:var(--panel-2)}
+  .proj[hidden]{display:none}
+  .projects-empty{grid-column:1/-1;text-align:center;color:var(--muted);font-family:var(--mono);font-size:12px;padding:30px}
+
+  /* timeline */
+  .timeline{position:relative;padding-left:26px}
+  .timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:10px;width:1px;background:linear-gradient(var(--pink),var(--border-hi) 42%,transparent)}
+  .tl-item{position:relative;padding:0 0 30px 12px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:-25px;top:8px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--pink)}
+  .tl-item:not(:first-child)::before{border-color:var(--border-hi)}
+  .tl-date{font-family:var(--mono);font-size:11px;color:var(--pink);letter-spacing:.05em}
+  .tl-role{font-size:16px;font-weight:600;margin:4px 0 3px}
+  .tl-org{font-size:13px;color:var(--cyan);font-family:var(--mono)}
+  .tl-desc{font-size:13px;color:var(--muted);margin:7px 0 0;line-height:1.8;max-width:620px}
+
+  /* now */
+  .now-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .now-card{border:1px solid var(--border);border-left:2px solid var(--pink);border-radius:8px;background:var(--panel);padding:18px 20px;box-shadow:var(--shadow)}
+  .now-card .t{font-family:var(--mono);font-size:10.5px;color:var(--pink);letter-spacing:.1em;margin-bottom:8px}
+  .now-card p{margin:0;font-size:13.5px;color:var(--dim);line-height:1.8}
+  .note{margin-top:24px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .note::before{content:"* ";color:var(--amber)}
+
+  /* contact */
+  .contact-box{border:1px solid var(--border-hi);border-radius:12px;background:linear-gradient(135deg,rgba(255,240,247,.96),rgba(240,248,255,.92));padding:clamp(26px,5vw,44px);box-shadow:var(--shadow)}
+  .contact-kicker{font-family:var(--mono);font-size:11px;color:var(--pink);letter-spacing:.14em;margin-bottom:12px}
+  .contact-title{font-size:clamp(21px,3vw,29px);font-weight:650;margin:0 0 10px;letter-spacing:-.02em}
+  .contact-desc{color:var(--muted);font-size:14px;margin:0 0 26px;max-width:520px;line-height:1.85}
+  .mail-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .mail{font-family:var(--mono);font-size:clamp(16px,2.5vw,23px);color:var(--text);word-break:break-all}
+  .copy{padding:8px 13px;border:1px solid var(--border-hi);border-radius:7px;font-family:var(--mono);font-size:11px;color:var(--dim);background:#fff;transition:color .18s,border-color .18s,transform .18s var(--ease)}
+  .copy:hover{color:var(--pink);border-color:var(--pink);transform:translateY(-1px)}
+  .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid var(--border)}
+  .links a{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:7px;padding:9px 14px;background:rgba(255,255,255,.78);transition:color .18s,border-color .18s,transform .18s var(--ease)}
+  .links a:hover{color:var(--cyan);border-color:rgba(47,127,168,.45);transform:translateY(-2px)}
+
+  /* footer */
+  footer{padding:26px clamp(24px,6vw,86px) 34px;font-family:var(--mono);font-size:11px;color:#a496a5}
+  .foot-inner{max-width:940px;margin:0 auto;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer b{color:var(--dim);font-weight:400}
+
+  /* toast + cmdk */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:60;
+    background:var(--pink);color:#fff;font-family:var(--mono);font-size:12px;font-weight:700;
+    padding:11px 18px;border-radius:8px;opacity:0;pointer-events:none;
+    transition:opacity .25s var(--ease),transform .25s var(--ease);
+    box-shadow:0 12px 30px rgba(163,96,131,.3);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .cmdk[hidden]{display:none}
+  .cmdk{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-start;justify-content:center;padding-top:min(18vh,150px)}
+  .cmdk-backdrop{position:absolute;inset:0;background:rgba(90,56,78,.28)}
+  .cmdk-panel{
+    position:relative;width:min(560px,calc(100vw - 32px));border:1px solid var(--border-hi);
+    border-radius:12px;background:#fffdfd;box-shadow:0 26px 70px rgba(120,70,100,.24);overflow:hidden;
+  }
+  .cmdk-input-row{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--border)}
+  .cmdk-input-row span{color:var(--pink);font-family:var(--mono);font-size:18px}
+  .cmdk-input-row input{flex:1;background:none;border:0;outline:0;color:var(--text);font-family:var(--mono);font-size:13.5px}
+  .cmdk-input-row input::placeholder{color:#b7a6b5}
+  #cmdkList{list-style:none;margin:0;padding:8px;max-height:320px;overflow:auto}
+  #cmdkList li{padding:10px 12px;border-radius:7px;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12.5px;color:var(--dim);cursor:pointer}
+  #cmdkList li .cmd-key{color:var(--pink);font-size:11px;width:76px;flex:none}
+  #cmdkList li .cmd-hint{margin-left:auto;color:#b7a6b5;font-size:10.5px}
+  #cmdkList li.sel{background:var(--panel-2);color:var(--text)}
+  #cmdkList li.sel .cmd-hint{color:var(--dim)}
+  .cmdk-empty{padding:22px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .cmdk-foot{padding:10px 18px;border-top:1px solid var(--border);font-family:var(--mono);font-size:10.5px;color:#a496a5}
+
+  /* mobile */
+  .mobile-bar{display:none}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    .reveal{opacity:1;transform:none}
+  }
+  @media (max-width:1000px){
+    .hero-grid{grid-template-columns:1fr;gap:38px}
+    .term-body{min-height:0}
+    .about-grid{grid-template-columns:1fr;gap:28px}
+  }
+  @media (max-width:820px){
+    .layout{display:block}
+    .mobile-bar{
+      display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:40;
+      padding:12px 18px;border-bottom:1px solid var(--border);
+      background:rgba(255,250,252,.96);
+    }
+    .mobile-bar .brand-mark{width:30px;height:30px;font-size:12px;border-radius:7px}
+    .mobile-bar .brand-name{font-size:13px}
+    .mobile-bar .spacer{flex:1}
+    .icon-btn{width:34px;height:34px;border:1px solid var(--border);border-radius:7px;display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--dim);background:#fff}
+    .sidebar{
+      position:fixed;inset:0 auto 0 0;width:270px;height:100dvh;z-index:70;
+      transform:translateX(-102%);transition:transform .25s var(--ease);
+      background:#fff9fc;border-right:1px solid var(--border-hi);overflow-y:auto;
+    }
+    .sidebar.open{transform:none}
+    .drawer-bg{position:fixed;inset:0;z-index:65;background:rgba(90,56,78,.28);opacity:0;pointer-events:none;transition:opacity .25s}
+    .drawer-bg.show{opacity:1;pointer-events:auto}
+    section{padding:64px 22px;scroll-margin-top:58px}
+    #home{padding-top:54px}
+    .projects{grid-template-columns:1fr}
+    .sec-head{margin-bottom:28px}
+    .hero-meta{gap:20px}
+  }
+  @media (max-width:420px){
+    .term-body{font-size:11px;padding:16px 13px}
+    .hello{font-size:11px}
+    .sec-index{display:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="mc-scene" aria-hidden="true"></canvas>
+<div class="scene-veil" id="sceneVeil" aria-hidden="true"></div>
+
+<div class="mobile-bar">
+  <div class="brand-mark">Y</div>
+  <div>
+    <div class="brand-name">yuverse</div>
+    <div class="brand-handle">@yuverse</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="cmdkMobile" aria-label="打开快捷导航">/</button>
+  <button class="icon-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false">☰</button>
+</div>
+<div class="drawer-bg" id="drawerBg"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">Y</div>
+      <div>
+        <div class="brand-name">yuverse</div>
+        <div class="brand-handle">陈屿 / @yuverse</div>
+      </div>
+    </div>
+
+    <div class="status"><span class="dot"></span> 开放远程合作</div>
+
+    <div>
+      <div class="nav-label">// navigation</div>
+      <nav class="nav" id="nav">
+        <a href="#home"><span class="num">01</span>首页</a>
+        <a href="#about"><span class="num">02</span>关于</a>
+        <a href="#stack"><span class="num">03</span>技术栈</a>
+        <a href="#projects"><span class="num">04</span>项目</a>
+        <a href="#experience"><span class="num">05</span>经历</a>
+        <a href="#now"><span class="num">06</span>近况</a>
+        <a href="#contact"><span class="num">07</span>联系</a>
+      </nav>
+    </div>
+
+    <button class="cmdk-trigger" id="cmdkBtn"><span>⌕ 快捷导航</span><kbd>Ctrl K</kbd></button>
+    <button class="cmdk-trigger" id="sceneToggle" title="切换光线，也可按 S 键"><span id="sceneToggleLabel">◐ 自动日光</span><kbd>S</kbd></button>
+
+    <div class="side-bottom">
+      <div class="socials">
+        <a href="https://github.com/yuverse" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+        <a href="https://x.com/yuverse" target="_blank" rel="noopener" aria-label="X">X</a>
+        <a href="mailto:hello@yuverse.dev" aria-label="邮箱">@</a>
+        <a href="https://blog.yuverse.dev" target="_blank" rel="noopener" aria-label="博客">✎</a>
+      </div>
+      <div class="side-foot">
+        <div>本地时间 <b id="sideClock">--:--:--</b></div>
+        <div>UTC+8 · 中国</div>
+        <div>build <b>a7f3c21</b> · no trackers</div>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- HERO -->
+    <section id="home">
+      <div class="inner hero-grid">
+        <div>
+          <div class="hello">HELLO, WORLD_</div>
+          <h1>你好，我是<br><span class="accent">陈屿</span>。</h1>
+          <p class="hero-sub">全栈工程师 &amp; 独立开发者。喜欢<strong>把复杂的系统，写成简单好用的产品</strong>——从终端工具到 Web 应用，都在我的射程之内。</p>
+          <div class="cta">
+            <a class="btn primary" href="#projects">$ ls projects/ <span>↗</span></a>
+            <a class="btn ghost" href="#contact">$ ./contact.sh</a>
+          </div>
+          <div class="hero-meta">
+            <div><b>7+</b>年编码经验</div>
+            <div><b>24</b>个开源项目</div>
+            <div><b>6.8k</b>GitHub Stars</div>
+          </div>
+        </div>
+
+        <div class="term" aria-label="终端自我介绍">
+          <div class="term-bar"><i></i><i></i><i></i><span>yu@portfolio: ~ — bash</span></div>
+          <div class="term-body">
+            <div class="l"><span class="prompt">➜</span> <span class="path">~</span> <span class="cmd">whoami</span></div>
+            <div class="l out">陈屿 / Yu Chen — full-stack engineer</div>
+            <div class="l"><span class="prompt">➜</span> <span class="path">~</span> <span class="cmd">cat stack.json</span></div>
+            <div class="l out">{ <span class="key">"main"</span>: <span class="str">"TypeScript / Rust / Go"</span>,</div>
+            <div class="l out">&nbsp; <span class="key">"focus"</span>: <span class="str">"DX &amp; performance"</span>,</div>
+            <div class="l out">&nbsp; <span class="key">"editor"</span>: <span class="str">"Neovim"</span> }</div>
+            <div class="l"><span class="prompt">➜</span> <span class="path">~</span> <span class="cmd">echo $CURRENTLY</span></div>
+            <div class="l out">&gt; <span id="typeLine" data-text="正在构建让开发者更省时间的工具。">正在构建让开发者更省时间的工具。</span><span class="caret" id="caret"></span></div>
+            <div class="l cmt"># Ctrl/Cmd + K 导航 · B 换环境 · S 换光线</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="inner">
+        <div class="sec-head reveal">
+          <div class="sec-index">01</div>
+          <div><div class="sec-kicker">// cat about.md</div><h2>关于我</h2></div>
+          <div class="sec-line"></div>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p>我是一名<strong>全栈工程师</strong>，过去七年里在创业公司、产品团队和开源社区之间来回切换。写代码之外，我更在意一件事：这东西用起来是不是真的顺手。</p>
+            <p>日常主要用 <code>TypeScript</code>、<code>Rust</code> 和 <code>Go</code>，从界面交互一路写到部署脚本。近两年把重心放在<strong>开发者工具</strong>和<strong>自托管软件</strong>上，相信好的工具应该安静、快、且不打扰人。</p>
+            <p>工作之外会写点技术笔记、维护几个开源项目，也偶尔接远程咨询。如果你正在做一件有意思的事，欢迎找我聊聊。</p>
+          </div>
+          <div class="fact-card reveal">
+            <div class="fact"><span class="k">name</span><span class="v">陈屿 / Yu Chen</span></div>
+            <div class="fact"><span class="k">role</span><span class="v">Full-stack Engineer</span></div>
+            <div class="fact"><span class="k">based_in</span><span class="v">杭州 · UTC+8</span></div>
+            <div class="fact"><span class="k">since</span><span class="v">2019</span></div>
+            <div class="fact"><span class="k">editor</span><span class="v">Neovim + tmux</span></div>
+            <div class="fact"><span class="k">status</span><span class="v g">● open to work</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section id="stack">
+      <div class="inner">
+        <div class="sec-head reveal">
+          <div class="sec-index">02</div>
+          <div><div class="sec-kicker">// ls stack/</div><h2>技术栈</h2></div>
+          <div class="sec-line"></div>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-card reveal"><h3>⌘ 语言</h3><div><span class="tag">TypeScript</span> <span class="tag">Rust</span> <span class="tag">Go</span> <span class="tag">Python</span> <span class="tag">SQL</span></div></div>
+          <div class="stack-card reveal"><h3>⌘ 前端</h3><div><span class="tag">React</span> <span class="tag">Next.js</span> <span class="tag">Vue</span> <span class="tag">Tailwind</span> <span class="tag">WebGL</span></div></div>
+          <div class="stack-card reveal"><h3>⌘ 后端 / 基础设施</h3><div><span class="tag">Node.js</span> <span class="tag">PostgreSQL</span> <span class="tag">Redis</span> <span class="tag">Docker</span> <span class="tag">K8s</span></div></div>
+          <div class="stack-card reveal"><h3>⌘ 工具</h3><div><span class="tag">Git</span> <span class="tag">Neovim</span> <span class="tag">Linux</span> <span class="tag">Figma</span> <span class="tag">Cloudflare</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="inner">
+        <div class="sec-head reveal">
+          <div class="sec-index">03</div>
+          <div><div class="sec-kicker">// ls -la projects/</div><h2>精选项目</h2></div>
+          <div class="sec-line"></div>
+        </div>
+        <div class="filters reveal" id="filters">
+          <button class="filter on" data-filter="all">all</button>
+          <button class="filter" data-filter="web">web</button>
+          <button class="filter" data-filter="cli">cli</button>
+          <button class="filter" data-filter="oss">oss</button>
+        </div>
+        <div class="projects" id="projectGrid">
+          <a class="proj reveal" data-cat="web" href="launcher.html#downloads" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit">
+            <div class="proj-top"><div class="proj-name"><span class="ico">◆</span>LiteCraft 手机版</div><div class="proj-star">Android</div></div>
+            <p class="proj-desc">内置 JRE 的安卓 App，装好即可下载并运行 Java 版 Minecraft，无需电脑；另附纯网页版，在手机挑版本 + 模组、导出 .mrpack 整合包。</p>
+            <div class="proj-foot"><span class="lang-dot" style="background:#59a52e"></span>Android / PWA<div class="proj-tags"><span class="tag-mini">web</span><span class="tag-mini">pwa</span></div></div>
+          </a>
+          <article class="proj reveal" data-cat="web oss">
+            <div class="proj-top"><div class="proj-name"><span class="ico">◆</span>nebula-ui</div><div class="proj-star">★ 2.4k</div></div>
+            <p class="proj-desc">零依赖的轻量组件库，主打可访问性与极小的运行时体积，支持主题按需编译。</p>
+            <div class="proj-foot"><span class="lang-dot" style="background:#3b82b8"></span>TypeScript<div class="proj-tags"><span class="tag-mini">web</span><span class="tag-mini">oss</span></div></div>
+          </article>
+          <article class="proj reveal" data-cat="cli oss">
+            <div class="proj-top"><div class="proj-name"><span class="ico">◆</span>flowcli</div><div class="proj-star">★ 1.1k</div></div>
+            <p class="proj-desc">用一份 YAML 描述重复的工作流，终端里一条命令跑完构建、发布与通知。</p>
+            <div class="proj-foot"><span class="lang-dot" style="background:#c07a3c"></span>Rust<div class="proj-tags"><span class="tag-mini">cli</span><span class="tag-mini">oss</span></div></div>
+          </article>
+          <article class="proj reveal" data-cat="cli oss">
+            <div class="proj-top"><div class="proj-name"><span class="ico">◆</span>pixelpress</div><div class="proj-star">★ 684</div></div>
+            <p class="proj-desc">本地优先的批量图片压缩服务，支持 AVIF / WebP，无需上传第三方服务器。</p>
+            <div class="proj-foot"><span class="lang-dot" style="background:#4b9ac4"></span>Go<div class="proj-tags"><span class="tag-mini">cli</span><span class="tag-mini">oss</span></div></div>
+          </article>
+          <article class="proj reveal" data-cat="web">
+            <div class="proj-top"><div class="proj-name"><span class="ico">◆</span>inkboard</div><div class="proj-star">★ 520</div></div>
+            <p class="proj-desc">基于 CRDT 的实时协作白板，端到端加密，断网后仍可继续编辑并自动同步。</p>
+            <div class="proj-foot"><span class="lang-dot" style="background:#9663ac"></span>React<div class="proj-tags"><span class="tag-mini">web</span></div></div>
+          </article>
+          <article class="proj reveal" data-cat="web oss">
+            <div class="proj-top"><div class="proj-name"><span class="ico">◆</span>statlog</div><div class="proj-star">★ 908</div></div>
+            <p class="proj-desc">单文件即可部署的网站分析工具，无 Cookie、无追踪，数据完全留在自己手里。</p>
+            <div class="proj-foot"><span class="lang-dot" style="background:#4b9ac4"></span>Go<div class="proj-tags"><span class="tag-mini">web</span><span class="tag-mini">oss</span></div></div>
+          </article>
+          <article class="proj reveal" data-cat="cli oss">
+            <div class="proj-top"><div class="proj-name"><span class="ico">◆</span>dotfiles</div><div class="proj-star">★ 336</div></div>
+            <p class="proj-desc">一套可复现的开发环境配置，装新机器时从零到能写码只要八分钟。</p>
+            <div class="proj-foot"><span class="lang-dot" style="background:#4f8b5d"></span>Shell<div class="proj-tags"><span class="tag-mini">cli</span><span class="tag-mini">oss</span></div></div>
+          </article>
+          <div class="projects-empty" id="emptyHint" hidden>// 没有匹配的项目</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="inner">
+        <div class="sec-head reveal">
+          <div class="sec-index">04</div>
+          <div><div class="sec-kicker">// git log --oneline</div><h2>经历</h2></div>
+          <div class="sec-line"></div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item reveal"><div class="tl-date">2024 — NOW</div><div class="tl-role">独立开发者 / 远程顾问</div><div class="tl-org">@ self-employed</div><p class="tl-desc">维护开源工具、为小团队做架构与性能优化咨询，把大部分时间留给自己的产品。</p></div>
+          <div class="tl-item reveal"><div class="tl-date">2021 — 2024</div><div class="tl-role">高级前端工程师</div><div class="tl-org">@ 星河科技（示例）</div><p class="tl-desc">负责设计系统与核心编辑器，把首屏加载从 4.2s 压到 1.3s，带 6 人小组完成一次全量重构。</p></div>
+          <div class="tl-item reveal"><div class="tl-date">2019 — 2021</div><div class="tl-role">全栈工程师</div><div class="tl-org">@ 云隙工作室（示例）</div><p class="tl-desc">从 0 到 1 交付了 5 个 SaaS 产品，写前端也写部署脚本，顺手养成了写文档的习惯。</p></div>
+          <div class="tl-item reveal"><div class="tl-date">2015 — 2019</div><div class="tl-role">计算机科学与技术 · 学士</div><div class="tl-org">@ 某大学（示例）</div><p class="tl-desc">第一次用 C 写出会动的黑窗口，从此没停下来。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOW -->
+    <section id="now">
+      <div class="inner">
+        <div class="sec-head reveal">
+          <div class="sec-index">05</div>
+          <div><div class="sec-kicker">// ps aux | grep now</div><h2>最近在做什么</h2></div>
+          <div class="sec-line"></div>
+        </div>
+        <div class="now-grid">
+          <div class="now-card reveal"><div class="t">BUILDING</div><p>在写 <code>flowcli v2</code>，把插件系统和并行执行补齐。</p></div>
+          <div class="now-card reveal"><div class="t">WRITING</div><p>整理一本关于前端性能的小册子，慢工出细活。</p></div>
+          <div class="now-card reveal"><div class="t">LEARNING</div><p>系统地补编译原理，顺便用 Rust 写个小解释器练手。</p></div>
+        </div>
+        <div class="note reveal">以上姓名、公司、项目与数据均为示例占位内容，替换为你的真实资料即可上线。</div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="inner">
+        <div class="sec-head reveal">
+          <div class="sec-index">06</div>
+          <div><div class="sec-kicker">// ./contact.sh</div><h2>联系我</h2></div>
+          <div class="sec-line"></div>
+        </div>
+        <div class="contact-box reveal">
+          <div class="contact-kicker">INBOX OPEN · 通常 24 小时内回复</div>
+          <h3 class="contact-title">有个想法、一个项目，或者只是想打个招呼？</h3>
+          <p class="contact-desc">远程合作、技术咨询、开源讨论都欢迎。直接发邮件是最快的方式，我不用任何追踪器。</p>
+          <div class="mail-row">
+            <span class="mail" id="mail">hello@yuverse.dev</span>
+            <button class="copy" id="copyBtn">⧉ 复制</button>
+          </div>
+          <div class="links">
+            <a href="https://github.com/yuverse" target="_blank" rel="noopener">github.com/yuverse ↗</a>
+            <a href="https://x.com/yuverse" target="_blank" rel="noopener">x.com/yuverse ↗</a>
+            <a href="https://blog.yuverse.dev" target="_blank" rel="noopener">blog.yuverse.dev ↗</a>
+            <a href="#" id="topLink">↑ 回到顶部</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="foot-inner">
+        <div>© 2026 <b>yuverse</b> · built with plain HTML / CSS / JS</div>
+        <div>no cookies · no analytics · <b id="footClock">--:--:--</b></div>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-backdrop" data-close></div>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="快捷导航">
+    <div class="cmdk-input-row"><span>›</span><input id="cmdkInput" placeholder="输入命令跳转，例如 projects / contact" autocomplete="off" spellcheck="false"></div>
+    <ul id="cmdkList"></ul>
+    <div class="cmdk-foot">↑ ↓ 选择 · Enter 跳转 · Esc 关闭</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- clock ---- */
+  function tick(){
+    var t = new Date().toLocaleTimeString('zh-CN',{hour12:false});
+    var a = document.getElementById('sideClock'), b = document.getElementById('footClock');
+    if(a) a.textContent = t;
+    if(b) b.textContent = t;
+  }
+  tick(); setInterval(tick,1000);
+
+  /* ---- hero typing ---- */
+  var typeEl = document.getElementById('typeLine');
+  if(typeEl && !reduceMotion){
+    var full = typeEl.getAttribute('data-type') || typeEl.textContent;
+    typeEl.textContent = '';
+    var caret = document.createElement('span');
+    caret.className = 'caret';
+    var line = typeEl.parentNode;
+    var i = 0;
+    setTimeout(function step(){
+      if(i <= full.length){
+        typeEl.textContent = full.slice(0,i++);
+        line.appendChild(caret);
+        setTimeout(step, 42);
+      }
+    }, 380);
+  }
+
+  /* ---- reveal on scroll ---- */
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){io.observe(el)});
+  } else {
+    reveals.forEach(function(el){el.classList.add('in')});
+  }
+
+  /* ---- nav highlight ---- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var sections = navLinks.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+          });
+        }
+      });
+    },{rootMargin:'-30% 0px -60% 0px'});
+    sections.forEach(function(s){navIo.observe(s)});
+  }
+  navLinks[0] && navLinks[0].classList.add('active');
+
+  /* ---- project filters ---- */
+  var filters = document.querySelectorAll('.filter');
+  var cards = document.querySelectorAll('.proj');
+  var emptyHint = document.getElementById('emptyHint');
+  filters.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      filters.forEach(function(b){b.classList.remove('on')});
+      btn.classList.add('on');
+      var f = btn.getAttribute('data-filter'), shown = 0;
+      cards.forEach(function(c){
+        var match = f === 'all' || (c.getAttribute('data-cat') || '').split(' ').indexOf(f) > -1;
+        c.hidden = !match;
+        if(match){ shown++; c.classList.add('in'); }
+      });
+      if(emptyHint) emptyHint.hidden = shown !== 0;
+    });
+  });
+
+  /* ---- toast ---- */
+  var toast = document.getElementById('toast'), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){toast.classList.remove('show')},1900);
+  }
+
+  /* ---- copy email ---- */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var mail = document.getElementById('mail').textContent.trim();
+    function done(){ showToast('✓ 已复制 ' + mail); }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(mail).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = mail; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); done(); }
+      catch(err){ showToast('请手动复制：' + mail); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---- back to top ---- */
+  document.getElementById('topLink').addEventListener('click',function(e){
+    e.preventDefault(); window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
+  });
+
+  /* ---- mobile drawer ---- */
+  var sidebar = document.getElementById('sidebar');
+  var drawerBg = document.getElementById('drawerBg');
+  var menuBtn = document.getElementById('menuBtn');
+  function closeDrawer(){
+    sidebar.classList.remove('open');
+    drawerBg.classList.remove('show');
+    menuBtn.setAttribute('aria-expanded','false');
+    document.body.classList.remove('no-scroll');
+  }
+  menuBtn.addEventListener('click',function(){
+    var open = sidebar.classList.toggle('open');
+    drawerBg.classList.toggle('show',open);
+    menuBtn.setAttribute('aria-expanded',String(open));
+    document.body.classList.toggle('no-scroll',open);
+  });
+  drawerBg.addEventListener('click',closeDrawer);
+  navLinks.forEach(function(a){a.addEventListener('click',closeDrawer)});
+
+  /* ---- command palette ---- */
+  var cmds = [
+    {key:'home',       label:'首页',       hint:'01', href:'#home'},
+    {key:'about',      label:'关于我',     hint:'02', href:'#about'},
+    {key:'stack',      label:'技术栈',     hint:'03', href:'#stack'},
+    {key:'projects',   label:'精选项目',   hint:'04', href:'#projects'},
+    {key:'experience', label:'经历',       hint:'05', href:'#experience'},
+    {key:'now',        label:'最近在做什么',hint:'06', href:'#now'},
+    {key:'contact',    label:'联系我',     hint:'07', href:'#contact'},
+    {key:'email',      label:'复制邮箱地址',hint:'@',  action:'copy'},
+    {key:'top',        label:'回到顶部',   hint:'↑',  action:'top'},
+    {key:'biome',    label:'选择环境风格',     hint:'B',  action:'biome'},
+    {key:'next',     label:'下一个环境',       hint:'→',  action:'next-biome'},
+    {key:'sakura',   label:'环境 · 樱花林',    hint:'✿',  action:'biome:sakura',hideWhenEmpty:true},
+    {key:'meadow',   label:'环境 · 繁花草原',  hint:'❀',  action:'biome:meadow',hideWhenEmpty:true},
+    {key:'birch',    label:'环境 · 白桦林',    hint:'♧',  action:'biome:birch',hideWhenEmpty:true},
+    {key:'autumn',   label:'环境 · 秋日枫林',  hint:'❖',  action:'biome:autumn',hideWhenEmpty:true},
+    {key:'snow',     label:'环境 · 雪原针叶林',hint:'❄',  action:'biome:snow',hideWhenEmpty:true},
+    {key:'desert',   label:'环境 · 金色沙漠',  hint:'☀',  action:'biome:desert',hideWhenEmpty:true},
+    {key:'rain',     label:'环境 · 雨林雷雨',  hint:'☂',  action:'biome:rain',hideWhenEmpty:true},
+    {key:'night',    label:'环境 · 星夜旷野',  hint:'☾',  action:'biome:night',hideWhenEmpty:true},
+    {key:'nether',   label:'环境 · 下界荒地',  hint:'♨',  action:'biome:nether',hideWhenEmpty:true},
+    {key:'end',      label:'环境 · 末地浮岛',  hint:'✦',  action:'biome:end',hideWhenEmpty:true},
+    {key:'light',      label:'切换背景光线',hint:'S',  action:'light'}
+  ];
+  var cmdk = document.getElementById('cmdk');
+  var input = document.getElementById('cmdkInput');
+  var list = document.getElementById('cmdkList');
+  var filtered = cmds.slice(), sel = 0, lastFocus = null;
+
+  function render(){
+    list.innerHTML = '';
+    if(!filtered.length){
+      var empty = document.createElement('div');
+      empty.className = 'cmdk-empty'; empty.textContent = '// 没有匹配的命令';
+      list.appendChild(empty); return;
+    }
+    filtered.forEach(function(c,i){
+      var li = document.createElement('li');
+      li.className = i === sel ? 'sel' : '';
+      li.innerHTML = '<span class="cmd-key">' + c.key + '</span><span>' + c.label + '</span><span class="cmd-hint">' + c.hint + '</span>';
+      li.addEventListener('mouseenter',function(){sel=i;render()});
+      li.addEventListener('click',function(){run(c)});
+      list.appendChild(li);
+    });
+  }
+  function filter(){
+    var q = input.value.trim().toLowerCase();
+    filtered = cmds.filter(function(c){
+      if(!q) return !c.hideWhenEmpty;
+      return c.key.indexOf(q) > -1 || c.label.toLowerCase().indexOf(q) > -1;
+    });
+    sel = 0; render();
+  }
+  function openCmdk(){
+    lastFocus = document.activeElement;
+    closeDrawer();
+    cmdk.hidden = false;
+    input.value = ''; filter();
+    document.body.classList.add('no-scroll');
+    setTimeout(function(){input.focus()},20);
+  }
+  function closeCmdk(){
+    cmdk.hidden = true;
+    document.body.classList.remove('no-scroll');
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function run(c){
+    closeCmdk();
+    if(c.action === 'copy'){ document.getElementById('copyBtn').click(); return; }
+    if(c.action === 'top'){ window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'}); return; }
+    if(c.action === 'biome'){ if(window.MCScene) MCScene.open(); return; }
+    if(c.action === 'next-biome'){ if(window.MCScene) MCScene.next(1); return; }
+    if(c.action && c.action.indexOf('biome:') === 0){ if(window.MCScene) MCScene.set(c.action.slice(6)); return; }
+    if(c.action === 'light'){ document.getElementById('sceneToggle').click(); return; }
+    var target = document.querySelector(c.href);
+    if(target) setTimeout(function(){target.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'})},40);
+  }
+  document.getElementById('cmdkBtn').addEventListener('click',openCmdk);
+  document.getElementById('cmdkMobile').addEventListener('click',openCmdk);
+  cmdk.querySelector('[data-close]').addEventListener('click',closeCmdk);
+  input.addEventListener('input',filter);
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); cmdk.hidden ? openCmdk() : closeCmdk(); return; }
+    if(cmdk.hidden){
+      if(e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); openCmdk(); }
+      return;
+    }
+    if(e.key === 'Escape'){ closeCmdk(); }
+    else if(e.key === 'ArrowDown'){ e.preventDefault(); if(filtered.length){sel=(sel+1)%filtered.length;render();} }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); if(filtered.length){sel=(sel-1+filtered.length)%filtered.length;render();} }
+    else if(e.key === 'Enter'){ e.preventDefault(); if(filtered[sel]) run(filtered[sel]); }
+  });
+})();
+</script>
+
+<script>
+/* ============================================================
+   MC Scene Engine v2 — 10 environment presets
+   Single source of truth. Inlined into index.html & launcher.html
+   by build-scene.js, so both shipped pages stay dependency-free.
+   ============================================================ */
+(function(){
+  'use strict';
+
+  var canvas=document.getElementById('mc-scene');
+  var veil=document.getElementById('sceneVeil');
+  if(!canvas||!canvas.getContext||!document.createElement) return;
+  var ctx=canvas.getContext('2d',{alpha:false});
+  if(!ctx) return;
+  var stat=document.createElement('canvas'), sctx=stat.getContext('2d');
+  if(!sctx) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- helpers ---------------- */
+  function rnd(s){var x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+  function rect(g,x,y,w,h,c){
+    if(!(w>0&&h>0)) return;
+    g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));
+  }
+  function mix(a,b,t){return [Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t)];}
+  function rgb(c,a){return 'rgba('+c[0]+','+c[1]+','+c[2]+','+(a===undefined?1:a)+')';}
+  function hex(h){
+    h=h.replace('#','');
+    if(h.length===3) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+    return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
+  }
+  function fade(h,t){return rgb(mix(hex(h),[255,255,255],t));}
+  function groundY(x){return horizon+Math.round(2.2*Math.sin(x*0.032)+1.4*Math.sin(x*0.081+1.6)+0.6*Math.sin(x*0.17));}
+  function hillY(x,l){
+    var amp=l?9:16,base=l?0:5;
+    return horizon-base-Math.round(Math.abs(Math.sin(x*0.017+l*1.7))*amp+Math.abs(Math.sin(x*0.043+l))*4);
+  }
+
+  /* ---------------- environment presets ---------------- */
+  var B=[
+  {
+    id:'sakura',name:'樱花林',icon:'✿',desc:'粉白花海 · 落英缤纷',
+    sky:[[250,222,237],[255,241,233]],dusk:[247,190,205],duskBot:[255,220,196],warmth:.20,
+    sun:[255,226,178],wash:[255,205,225],washA:.13,warm:[255,186,150],
+    tint:[255,214,232],tintA:.05,veil:.94,
+    hillFar:[221,201,224],hillNear:[193,205,192],soil:[168,124,92],grass:[121,182,90],grassTop:[151,207,114],
+    tree:'sakura',treeN:42,canopy:['#f2a6c8','#f9c6dd','#fff7fb'],trunk:'#9b6f57',branch:true,
+    floor:['#f8c9de','#ffe3ee'],floorN:2,
+    particle:'petal',pc:[[242,166,200],[255,217,232]],pdir:1,pspeed:[9,24],psway:[2,8],pnum:3.6,
+    cloud:[255,255,255],cloudA:[.6,.95],cloudShade:[214,196,214],cloudN:48,cloudDim:1,
+    stars:0,moon:0,animal:'sheep',animalC:[255,253,253]
+  },
+  {
+    id:'meadow',name:'繁花草原',icon:'❀',desc:'晴空草浪 · 蒲公英飞舞',
+    sky:[[166,216,248],[244,249,235]],dusk:[247,203,168],duskBot:[255,231,190],warmth:.24,
+    sun:[255,246,196],wash:[255,255,235],washA:.08,warm:[255,200,140],
+    tint:[220,246,216],tintA:.06,veil:.93,
+    hillFar:[186,214,199],hillNear:[157,199,157],soil:[158,124,88],grass:[106,180,84],grassTop:[142,209,101],
+    tree:'oak',treeN:78,canopy:['#5da455','#79bb62','#a7d987'],trunk:'#8b6247',branch:false,
+    floor:['#f6e27a','#fff6d8','#f4a9c0'],floorN:3,
+    particle:'pollen',pc:[[255,250,210],[255,255,255],[250,225,150]],pdir:1,pspeed:[6,15],psway:[3,9],pnum:4.6,
+    cloud:[255,255,255],cloudA:[.65,.95],cloudShade:[199,216,214],cloudN:42,cloudDim:1,
+    stars:0,moon:0,animal:'sheep',animalC:[255,253,253]
+  },
+  {
+    id:'birch',name:'白桦林',icon:'♧',desc:'白干绿荫 · 叶影斑驳',
+    sky:[[214,235,240],[250,250,232]],dusk:[243,208,171],duskBot:[255,233,198],warmth:.22,
+    sun:[255,248,208],wash:[235,250,220],washA:.09,warm:[255,205,150],
+    tint:[225,242,214],tintA:.06,veil:.93,
+    hillFar:[200,216,199],hillNear:[170,199,166],soil:[150,124,98],grass:[112,171,96],grassTop:[151,199,116],
+    tree:'birch',treeN:34,canopy:['#8fbf6a','#b3d488','#dcebb0'],trunk:'#eeeae0',branch:true,
+    floor:['#dfe9b6','#f2f6d8','#a9c98a'],floorN:2.4,
+    particle:'leaf',pc:[[190,214,130],[226,236,170],[255,246,200]],pdir:1,pspeed:[8,18],psway:[3,10],pnum:4,
+    cloud:[255,255,255],cloudA:[.55,.85],cloudShade:[205,214,205],cloudN:52,cloudDim:1,
+    stars:0,moon:0,animal:'sheep',animalC:[255,253,253]
+  },
+  {
+    id:'autumn',name:'秋日枫林',icon:'❖',desc:'橙红枫叶 · 暖色夕照',
+    sky:[[247,214,196],[255,241,214]],dusk:[238,163,138],duskBot:[255,206,158],warmth:.34,
+    sun:[255,222,160],wash:[255,196,140],washA:.16,warm:[255,160,110],
+    tint:[255,222,196],tintA:.06,veil:.94,
+    hillFar:[214,186,178],hillNear:[190,178,150],soil:[150,110,80],grass:[158,150,84],grassTop:[190,175,96],
+    tree:'maple',treeN:38,canopy:['#d9673c','#ee9547','#ffc46b'],trunk:'#7d5942',branch:true,
+    floor:['#e08a45','#f6bb63','#c95c3a'],floorN:1.8,
+    particle:'leaf',pc:[[221,103,60],[238,149,71],[255,196,107]],pdir:1,pspeed:[10,22],psway:[3,11],pnum:3.4,
+    cloud:[255,246,235],cloudA:[.5,.85],cloudShade:[214,186,175],cloudN:55,cloudDim:1,
+    stars:0,moon:0,animal:'sheep',animalC:[255,248,240]
+  },
+  {
+    id:'snow',name:'雪原针叶林',icon:'❄',desc:'冷蓝雪松 · 细雪纷飞',
+    sky:[[186,214,240],[240,248,255]],dusk:[206,196,232],duskBot:[248,226,232],warmth:.18,
+    sun:[255,250,232],wash:[214,232,255],washA:.12,warm:[236,214,240],
+    tint:[220,236,255],tintA:.07,veil:.95,
+    hillFar:[205,220,238],hillNear:[178,199,222],soil:[166,176,190],grass:[236,244,252],grassTop:[255,255,255],
+    tree:'spruce',treeN:32,canopy:['#3f6b63','#57857a','#dfeef2'],trunk:'#6b5b52',branch:false,
+    floor:['#ffffff','#e8f2fa'],floorN:2.6,
+    particle:'snow',pc:[[255,255,255],[226,240,255]],pdir:1,pspeed:[7,17],psway:[2,7],pnum:3.2,
+    cloud:[248,252,255],cloudA:[.55,.85],cloudShade:[196,212,230],cloudN:50,cloudDim:1,
+    stars:0,moon:0,animal:'sheep',animalC:[226,234,244]
+  },
+  {
+    id:'desert',name:'金色沙漠',icon:'☀',desc:'沙丘仙人掌 · 热浪流沙',
+    sky:[[249,214,169],[255,246,218]],dusk:[239,158,124],duskBot:[255,205,150],warmth:.32,
+    sun:[255,236,166],wash:[255,214,150],washA:.14,warm:[255,170,110],
+    tint:[255,232,196],tintA:.06,veil:.94,
+    hillFar:[230,196,154],hillNear:[214,180,134],soil:[196,158,108],grass:[226,196,140],grassTop:[240,214,158],
+    tree:'cactus',treeN:62,canopy:['#4e8a56','#69a763','#8cc07a'],trunk:'#8a7042',branch:false,
+    floor:['#f2d9a8','#e8c48a','#fff0cc'],floorN:2.2,
+    particle:'sand',pc:[[240,214,166],[255,236,196]],pdir:1,pspeed:[5,12],psway:[4,12],pnum:5,
+    cloud:[255,248,230],cloudA:[.35,.6],cloudShade:[226,200,166],cloudN:95,cloudDim:.8,
+    stars:0,moon:0,animal:null
+  },
+  {
+    id:'rain',name:'雨林雷雨',icon:'☂',desc:'雨幕竹影 · 偶有闪电',
+    sky:[[142,166,178],[204,218,214]],dusk:[124,140,160],duskBot:[188,196,190],warmth:.12,
+    sun:[226,232,220],wash:[150,176,178],washA:.16,warm:[170,186,186],
+    tint:[206,226,216],tintA:.08,veil:.97,
+    hillFar:[128,158,154],hillNear:[104,140,128],soil:[104,96,80],grass:[64,122,80],grassTop:[88,148,92],
+    tree:'bamboo',treeN:30,canopy:['#3f7d52','#5c9c62','#8bc184'],trunk:'#6a7d4c',branch:false,
+    floor:['#7fae7c','#a6c9a0'],floorN:3,
+    particle:'rain',pc:[[214,234,242],[180,212,224]],pdir:1,pspeed:[70,120],psway:[0,1],pnum:1.7,
+    cloud:[168,186,190],cloudA:[.5,.8],cloudShade:[120,140,146],cloudN:30,cloudDim:1,
+    stars:0,moon:0,animal:null,lightning:true
+  },
+  {
+    id:'night',name:'星夜旷野',icon:'☾',desc:'星河月色 · 萤火点点',
+    sky:[[38,48,92],[92,96,148]],dusk:[58,52,96],duskBot:[112,96,140],warmth:.1,
+    sun:[226,234,255],wash:[70,80,140],washA:.10,warm:[110,90,140],fixed:1,
+    tint:[214,222,255],tintA:.055,veil:.99,
+    hillFar:[62,72,116],hillNear:[46,60,92],soil:[44,48,66],grass:[52,72,78],grassTop:[70,92,92],
+    tree:'oak',treeN:56,canopy:['#26384a','#34506a','#54708c'],trunk:'#2a2c38',branch:false,
+    floor:['#8ea6c0','#b9c8e0'],floorN:5,
+    particle:'spore',pc:[[255,240,150],[190,255,180]],pdir:-1,pspeed:[5,13],psway:[2,7],pnum:8,
+    cloud:[120,132,168],cloudA:[.25,.5],cloudShade:[70,80,112],cloudN:90,cloudDim:.7,
+    stars:64,starC:[255,250,225],moon:1,moonC:[240,246,255],animal:null
+  },
+  {
+    id:'nether',name:'下界荒地',icon:'♨',desc:'赤岩熔光 · 灰烬升腾',
+    sky:[[74,32,38],[146,58,48]],dusk:[92,34,38],duskBot:[164,66,50],warmth:.12,
+    sun:[255,150,80],wash:[180,54,40],washA:.12,warm:[220,90,50],fixed:1,noCelestial:true,
+    tint:[255,224,214],tintA:.06,veil:.99,
+    hillFar:[104,48,48],hillNear:[76,38,40],soil:[62,38,40],grass:[92,48,44],grassTop:[124,58,48],
+    tree:'crimson',treeN:50,canopy:['#7c2630','#a83538','#d15542'],trunk:'#4a3038',branch:false,
+    floor:['#e2723c','#ff9a4a','#8a3a34'],floorN:4,
+    particle:'ember',pc:[[255,150,70],[255,200,90],[220,80,50]],pdir:-1,pspeed:[8,20],psway:[1,5],pnum:6,
+    cloud:[150,66,56],cloudA:[.2,.4],cloudShade:[70,36,38],cloudN:110,cloudDim:.6,
+    stars:0,moon:0,animal:null,glow:[255,120,60]
+  },
+  {
+    id:'end',name:'末地浮岛',icon:'✦',desc:'紫黑星穹 · 紫颂与末影粒子',
+    sky:[[46,36,74],[102,74,132]],dusk:[58,40,88],duskBot:[120,86,142],warmth:.1,
+    sun:[220,196,255],wash:[110,70,150],washA:.12,warm:[150,100,180],fixed:1,
+    tint:[232,220,255],tintA:.055,veil:.99,
+    hillFar:[86,70,116],hillNear:[64,54,96],soil:[70,62,92],grass:[122,110,146],grassTop:[152,138,178],
+    tree:'chorus',treeN:54,canopy:['#7b4f9e','#a273c4','#d3aee6'],trunk:'#5a4570',branch:false,
+    floor:['#c8b0e0','#e0d0ee'],floorN:4,
+    particle:'spore',pc:[[190,140,230],[230,200,255],[130,100,180]],pdir:-1,pspeed:[4,12],psway:[2,8],pnum:7,
+    cloud:[128,104,158],cloudA:[.2,.45],cloudShade:[70,58,100],cloudN:100,cloudDim:.6,
+    stars:70,starC:[235,220,255],moon:1,moonC:[210,180,250],animal:null
+  }
+  ];
+
+  /* ---------------- state ---------------- */
+  var W=0,H=0,horizon=0;
+  var clouds=[],petals=[],trees=[],stars=[];
+  var time=0,last=0,prevDraw=0,dtSum=0,raf=null,rafResize=null;
+  var CYCLE=110,mode=0,sheepX=-18,flash=0,ltTimer=5;
+  var gradCache=null,gradKey='',lastVeil='';
+  var cur=B[0],idx=0;
+  var tint=null,modal=null,grid=null,tip=null,tipTimer=null;
+
+  function light(){
+    if(mode===1) return 1;
+    if(mode===2) return 2;
+    if(cur.fixed!==undefined) return cur.fixed;
+    return Math.sin(time*2*Math.PI/CYCLE-Math.PI/2)+1;
+  }
+  function sky(l){
+    var u=l-1,top=cur.sky[0],bot=cur.sky[1],b=cur;
+    if(u<0){
+      var k=-u*.16;
+      top=mix(top,b.dawn||[255,240,248],k);
+      bot=mix(bot,b.dawn||[255,248,242],k);
+    }else{
+      var k2=u*(b.warmth===undefined?.2:b.warmth);
+      top=mix(top,b.dusk||[246,190,205],k2);
+      bot=mix(bot,b.duskBot||[255,220,196],k2);
+    }
+    return {
+      top:top,bot:bot,sun:b.sun,
+      wash:u>0?mix(b.wash,b.warm||b.wash,Math.min(1,u)):b.wash,
+      wa:b.washA*(.35+Math.max(0,u)*.65)
+    };
+  }
+
+  /* ---------------- static scenery (cached) ---------------- */
+  function drawTree(g,t,b){
+    var gy=groundY(t.x)-(t.far?5:0),top=gy-t.h,hw=Math.round(t.w/2),i,k;
+    var f=t.far?.45:0,C=b.canopy;
+    var c0=fade(C[0],f),c1=fade(C[1],f),c2=fade(C[2],f),tr=fade(b.trunk,f);
+    switch(b.tree){
+      case 'sakura':
+        rect(g,t.x,top,2,t.h,tr);
+        rect(g,t.x-3,top+3,3,1,tr);rect(g,t.x+2,top+5,3,1,tr);
+        rect(g,t.x-hw,top-3,t.w,5,c0);rect(g,t.x-hw+1,top-6,t.w-2,4,c1);
+        rect(g,t.x-hw+2,top-8,t.w-4,3,c0);rect(g,t.x-hw+3,top-9,t.w-6,1,c1);
+        rect(g,t.x-hw-2,top-2,3,3,c0);rect(g,t.x+hw-1,top-3,3,3,c1);
+        rect(g,t.x-hw+2,top,4,2,c1);
+        for(i=0;i<10;i++){
+          var hx=t.x-hw+Math.round(rnd(t.x*3+i*7)*(t.w-1));
+          var hy=top-8+Math.round(rnd(t.x*5+i*11)*9);
+          rect(g,hx,hy,1,1,c2);
+        }
+        break;
+      case 'spruce':
+        rect(g,t.x,gy-4,2,4,tr);
+        for(k=0;k<4;k++){
+          var ww=Math.max(3,t.w-Math.round(k*t.w*.22)),yy=top+k*4;
+          rect(g,t.x-Math.round(ww/2),yy,ww,4,k%2?c1:c0);
+          rect(g,t.x-Math.round(ww/2)+1,yy,ww-2,1,c2);
+        }
+        rect(g,t.x-1,top-3,3,3,c1);
+        break;
+      case 'cactus':
+        rect(g,t.x,top,3,t.h,c0);rect(g,t.x+1,top,1,t.h,c1);
+        if(t.w>6){
+          rect(g,t.x-3,top+Math.round(t.h*.4),3,2,c0);
+          rect(g,t.x-3,top+Math.round(t.h*.2),2,Math.round(t.h*.25),c0);
+        }
+        rect(g,t.x+3,top+Math.round(t.h*.55),3,2,c0);
+        rect(g,t.x+4,top+Math.round(t.h*.35),2,Math.round(t.h*.25),c0);
+        break;
+      case 'bamboo':
+        for(k=0;k<3;k++){
+          var bx=t.x-3+k*3,bh=t.h-Math.round(rnd(t.x+k)*5);
+          rect(g,bx,gy-bh,1,bh,k%2?c0:c1);
+          for(i=0;i<4;i++){
+            var by=gy-bh+2+i*Math.round(bh/5);
+            rect(g,bx-2,by,2,1,c1);rect(g,bx+1,by+1,2,1,c0);
+          }
+        }
+        break;
+      case 'chorus':
+        rect(g,t.x,gy-2,3,2,tr);
+        for(k=0;k<4;k++){
+          var y2=gy-4-k*4,w2=Math.max(2,5-k);
+          rect(g,t.x-Math.round(w2/2),y2,w2,3,k%2?c1:c0);
+          rect(g,t.x-Math.round(w2/2)+1,y2+1,1,1,c2);
+        }
+        rect(g,t.x-3,gy-10,2,1,c1);rect(g,t.x+3,gy-14,2,1,c0);
+        break;
+      case 'crimson':
+        rect(g,t.x,top+5,2,t.h-5,tr);
+        rect(g,t.x-hw,top+1,t.w,4,c0);rect(g,t.x-hw+1,top-2,t.w-2,3,c1);
+        rect(g,t.x-hw+3,top-4,t.w-6,2,c0);
+        for(i=0;i<4;i++)rect(g,t.x-hw+1+i*3,top+5,1,2,c1);
+        break;
+      default: /* rounded canopy: oak / birch / maple */
+        rect(g,t.x,top+3,2,t.h-3,tr);
+        if(b.tree==='birch'){
+          rect(g,t.x,top+5,2,1,'#4a4a4a');rect(g,t.x,top+t.h-4,2,1,'#4a4a4a');
+        }
+        rect(g,t.x-hw,top-2,t.w,6,c0);
+        rect(g,t.x-hw+1,top-5,t.w-2,4,c1);
+        rect(g,t.x-hw+2,top-7,t.w-4,3,c0);
+        rect(g,t.x-hw-2,top+1,3,3,c1);rect(g,t.x+hw-1,top,3,3,c0);
+        for(i=0;i<8;i++){
+          var dx=t.x-hw+Math.round(rnd(t.x*3+i*7)*(t.w-1));
+          var dy=top-6+Math.round(rnd(t.x*5+i*11)*9);
+          rect(g,dx,dy,1,1,c2);
+        }
+    }
+  }
+  function branch(g,x0,len,right,b){
+    var C=b.canopy,i,steps=Math.round(len),tr=fade(b.trunk,.25);
+    for(i=0;i<steps;i++){
+      var x=right?x0+i:x0-i,y=Math.round(1+i*.085+Math.sin(i*.12)*1.4);
+      rect(g,x,y,1,2,tr);
+      if(rnd(i*3+(right?17:29))>.56){
+        rect(g,x-1,y-2,3,3,fade(C[1],.15));
+        rect(g,x,y-3,2,2,fade(C[2],.1));
+        rect(g,x+1,y+1,2,2,C[0]);
+      }
+    }
+  }
+  function buildStatic(){
+    stat.width=W;stat.height=H;
+    sctx.clearRect(0,0,W,H);sctx.imageSmoothingEnabled=false;
+    var b=cur,x,y,i;
+    for(x=0;x<W;x++){
+      y=hillY(x,0);rect(sctx,x,y,1,horizon-y+2,rgb(b.hillFar));
+      y=hillY(x,1);rect(sctx,x,y,1,horizon-y+2,rgb(b.hillNear));
+    }
+    for(x=0;x<W;x++){
+      y=groundY(x);
+      rect(sctx,x,y,1,H-y,rgb(b.soil));
+      rect(sctx,x,y,1,2,rgb(b.grass));
+      rect(sctx,x,y,1,1,rgb(b.grassTop));
+      if(rnd(x+.3)>.88)rect(sctx,x,y+4+Math.round(rnd(x+17)*9),1,1,rgb(mix(b.soil,[0,0,0],.18)));
+    }
+    var n=Math.round(W/(b.floorN||2));
+    for(i=0;i<n;i++){
+      x=Math.round(rnd(i+131)*W);y=groundY(x)-1;
+      rect(sctx,x,y,1,1,b.floor[i%b.floor.length]);
+    }
+    for(i=0;i<trees.length;i++)drawTree(sctx,trees[i],b);
+    if(b.branch){
+      branch(sctx,0,Math.round(W*.3),true,b);
+      branch(sctx,W-1,Math.round(W*.26),false,b);
+    }
+  }
+
+  /* ---------------- dynamic objects ---------------- */
+  function resetP(p){
+    var s=Math.random()*1000,b=cur;
+    p.x=rnd(s)*W;
+    p.y=b.pdir>0?-2-rnd(s+19)*14:H+2+rnd(s+19)*14;
+    p.vy=(b.pspeed[0]+rnd(s+29)*(b.pspeed[1]-b.pspeed[0]))*b.pdir;
+    var sw=b.psway||[0,0];
+    p.sway=sw[0]+rnd(s+39)*(sw[1]-sw[0]);
+    p.ph=rnd(s+49)*6.28;p.life=rnd(s+89)*6;
+    p.size=b.particle==='rain'?1:(rnd(s+59)>.72?2:1);
+    p.len=3+Math.round(rnd(s+69)*4);
+    p.alpha=.45+rnd(s+79)*.5;
+    var col=b.pc[Math.floor(rnd(s+99)*b.pc.length)];
+    p.rgba=rgb(col,p.alpha);
+    p.hi=rgb(mix(col,[255,255,255],.65),p.alpha*.8);
+  }
+  function makeP(init){
+    var p={};resetP(p);
+    if(init)p.y=rnd(Math.random()*1000+7)*H;
+    return p;
+  }
+  function buildScene(){
+    var b=cur,i,n,dens=b.treeN||42;
+    trees=[];
+    n=Math.max(3,Math.round(W/dens));
+    for(i=0;i<n;i++)trees.push({
+      x:Math.round((i+.5)*(W/n)+(rnd(i+7)-.5)*10),
+      h:12+Math.round(rnd(i+13)*6),
+      w:11+Math.round(rnd(i+23)*6),far:false
+    });
+    n=Math.max(2,Math.round(W/(dens*1.4)));
+    for(i=0;i<n;i++)trees.push({
+      x:Math.round((i+.5)*(W/n)+(rnd(i+37)-.5)*12),
+      h:6+Math.round(rnd(i+43)*4),
+      w:7+Math.round(rnd(i+53)*3),far:true
+    });
+    trees.sort(function(a,c){return a.far===c.far?0:(a.far?-1:1)});
+
+    clouds=[];
+    if(b.cloudN){
+      n=Math.max(3,Math.round(W/b.cloudN));
+      for(i=0;i<n;i++)clouds.push({
+        x:rnd(i+21)*(W+50),y:8+Math.round(rnd(i+31)*Math.min(42,H*.25)),
+        w:12+Math.round(rnd(i+41)*15),h:3+Math.round(rnd(i+51)*2),
+        v:.5+rnd(i+61)*.8,a:b.cloudA[0]+rnd(i+71)*(b.cloudA[1]-b.cloudA[0])
+      });
+    }
+    stars=[];
+    for(i=0;i<(b.stars||0);i++)stars.push({
+      x:Math.round(rnd(i+311)*W),
+      y:Math.round(rnd(i+317)*Math.max(1,horizon*.8)),
+      ph:rnd(i+331)*6.28
+    });
+    petals=[];
+    n=Math.max(24,Math.round(W/(b.pnum||3.6)));
+    for(i=0;i<n;i++)petals.push(makeP(true));
+    sheepX=-18;flash=0;ltTimer=3+Math.random()*4;
+  }
+  function update(dt){
+    var i,b=cur;
+    for(i=0;i<clouds.length;i++)clouds[i].x+=clouds[i].v*dt;
+    for(i=0;i<petals.length;i++){
+      var p=petals[i];
+      p.life+=dt;p.y+=p.vy*dt;
+      p.x+=Math.sin(p.life*1.7+p.ph)*p.sway*dt+(b.particle==='sand'?7*dt:0);
+      if(p.x<-4)p.x+=W+8;else if(p.x>W+4)p.x-=W+8;
+      var gx=Math.max(0,Math.min(W-1,Math.round(p.x)));
+      if(b.pdir>0&&p.y>groundY(gx)-1)resetP(p);
+      else if(b.pdir<0&&p.y<-3)resetP(p);
+    }
+    sheepX+=2.4*dt;if(sheepX>W+18)sheepX=-18;
+    if(b.lightning){
+      ltTimer-=dt;
+      if(ltTimer<=0){flash=.16;ltTimer=4+Math.random()*7;}
+      if(flash>0)flash=Math.max(0,flash-dt*.9);
+    }
+  }
+
+  /* ---------------- frame ---------------- */
+  function draw(){
+    var b=cur,l=Math.round(light()*50)/50,s=sky(l),i;
+    var key=b.id+'|'+s.top.join(',')+'|'+s.bot.join(',');
+    if(key!==gradKey||!gradCache){
+      gradCache=ctx.createLinearGradient(0,0,0,Math.max(1,horizon+8));
+      gradCache.addColorStop(0,rgb(s.top));gradCache.addColorStop(1,rgb(s.bot));
+      gradKey=key;
+    }
+    ctx.fillStyle=gradCache;ctx.fillRect(0,0,W,H);
+
+    for(i=0;i<stars.length;i++){
+      var st=stars[i],a=.2+.65*Math.abs(Math.sin(time*.9+st.ph));
+      rect(ctx,st.x,st.y,1,1,rgb(b.starC||[255,255,255],a));
+    }
+
+    if(b.noCelestial){
+      rect(ctx,0,horizon-4,W,4,rgb(b.glow||[255,120,60],.22));
+      rect(ctx,0,horizon-2,W,2,rgb(b.glow||[255,120,60],.32));
+    }else{
+      var sx=6+(l/2)*(W-12),sy=horizon-8-Math.sin((l/2)*Math.PI)*horizon*.5;
+      var cc=b.moon?(b.moonC||[240,244,255]):s.sun;
+      rect(ctx,sx-5,sy-5,19,19,rgb(cc,.10));
+      rect(ctx,sx-2,sy-2,13,13,rgb(cc,.20));
+      rect(ctx,sx,sy,9,9,rgb(cc));
+      if(b.moon)rect(ctx,sx+5,sy,4,9,rgb(s.top,.9));
+      else rect(ctx,sx+1,sy+1,7,7,rgb(mix(cc,[255,255,255],.5)));
+    }
+
+    for(i=0;i<clouds.length;i++){
+      var c=clouds[i],cx=((c.x%(W+50))+(W+50))%(W+50)-25;
+      var col=rgb(b.cloud,c.a*(b.cloudDim||1));
+      rect(ctx,cx,c.y,c.w,c.h,col);
+      rect(ctx,cx+2,c.y-1,Math.round(c.w*.55),1,col);
+      rect(ctx,cx+Math.round(c.w*.7),c.y-1,Math.round(c.w*.28),1,col);
+      rect(ctx,cx+1,c.y+c.h,c.w-2,1,rgb(b.cloudShade,c.a*.5));
+    }
+
+    ctx.drawImage(stat,0,0);
+
+    for(i=0;i<petals.length;i++){
+      var p=petals[i];
+      if(b.particle==='rain'){rect(ctx,p.x,p.y,1,p.len,p.rgba);continue;}
+      var ph=(Math.floor(p.life*3+p.ph)%2)?1:p.size;
+      rect(ctx,p.x,p.y,p.size,ph,p.rgba);
+      if(p.size>1&&(b.particle==='snow'||b.particle==='petal'||b.particle==='pollen'))
+        rect(ctx,p.x+p.size-1,p.y+ph-1,1,1,p.hi);
+    }
+
+    if(b.animal){
+      var shY=groundY(Math.round(Math.max(0,sheepX))),leg=Math.floor(time*4)%2;
+      var wool=rgb(b.animalC||[255,253,253]);
+      rect(ctx,sheepX+1,shY-2,1,2,wool);
+      rect(ctx,sheepX+5,shY-2+(leg?0:1),1,2,wool);
+      rect(ctx,sheepX,shY-6,7,4,wool);
+      rect(ctx,sheepX+7,shY-5,3,3,'#4a4048');
+    }
+    if(flash>0)rect(ctx,0,0,W,H,rgb([255,255,255],flash));
+    if(s.wa>.002)rect(ctx,0,0,W,H,rgb(s.wash,s.wa));
+
+    var vo=Math.min(1,b.veil+.05*Math.min(1,Math.abs(l-1))).toFixed(3);
+    if(veil&&vo!==lastVeil){veil.style.opacity=vo;lastVeil=vo;}
+  }
+  function resize(){
+    var px=window.innerWidth<720?4:5;
+    W=Math.ceil(window.innerWidth/px);H=Math.ceil(window.innerHeight/px);
+    canvas.width=W;canvas.height=H;ctx.imageSmoothingEnabled=false;
+    horizon=Math.round(H*.73);gradCache=null;gradKey='';
+    buildScene();buildStatic();draw();
+  }
+  function frame(now){
+    raf=requestAnimationFrame(frame);
+    if(!last){last=now;prevDraw=now;}
+    var dt=Math.min(.05,(now-last)/1000);
+    last=now;time+=dt;dtSum+=dt;
+    if(now-prevDraw<32)return;
+    prevDraw=now;update(Math.min(dtSum,.12));dtSum=0;draw();
+  }
+  function start(){if(reduce||raf)return;last=0;raf=requestAnimationFrame(frame);}
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=null;}}
+
+  /* ---------------- switcher UI ---------------- */
+  var CSS=[
+  '.biome-modal[hidden]{display:none}',
+  '.biome-modal{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px}',
+  '.biome-backdrop{position:absolute;inset:0;background:rgba(90,56,78,.32)}',
+  '.biome-card{position:relative;width:min(580px,100%);max-height:min(80vh,680px);overflow:auto;background:#fffdfd;',
+  '  border:1px solid var(--border-hi,#e3c1d4);border-radius:14px;box-shadow:0 26px 70px rgba(120,70,100,.26);',
+  '  font-family:var(--sans,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif)}',
+  '.biome-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;',
+  '  border-bottom:1px solid var(--border,#f1dfe8);position:sticky;top:0;background:#fffdfd;z-index:1}',
+  '.biome-hd strong{font-size:15px;font-weight:650;color:var(--text,#332b36)}',
+  '.biome-hd .biome-count{font-family:var(--mono,monospace);font-size:10px;font-weight:400;color:var(--pink,#cf437c);',
+  '  border:1px solid var(--pink-soft,#f9dce9);border-radius:99px;padding:2px 7px;margin-left:6px;vertical-align:2px}',
+  '.biome-hd small{display:block;font-family:var(--mono,monospace);font-size:10px;letter-spacing:.14em;',
+  '  color:var(--muted,#938594);margin-top:2px}',
+  '.biome-x{font-size:15px;color:var(--muted,#938594);width:30px;height:30px;flex:none;border-radius:7px;',
+  '  border:1px solid var(--border,#f1dfe8);background:#fff}',
+  '.biome-x:hover{color:var(--pink,#cf437c);border-color:var(--border-hi,#e3c1d4)}',
+  '.biome-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:14px}',
+  '.biome-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:9px;',
+  '  border:1px solid var(--border,#f1dfe8);border-radius:9px;background:#fff;',
+  '  transition:transform .18s var(--ease,ease),border-color .18s var(--ease,ease),box-shadow .18s var(--ease,ease)}',
+  '.biome-item:hover{transform:translateY(-2px);border-color:var(--border-hi,#e3c1d4)}',
+  '.biome-item.on{border-color:var(--pink,#cf437c);background:var(--panel-2,#fff2f7);',
+  '  box-shadow:0 0 0 2px rgba(207,67,124,.10)}',
+  '.biome-sw{width:52px;height:38px;flex:none;border-radius:5px;border:1px solid rgba(90,56,78,.10)}',
+  '.biome-tx{min-width:0}',
+  '.biome-tx b{display:block;font-size:12.5px;font-weight:650;color:var(--text,#332b36);white-space:nowrap}',
+  '.biome-tx small{display:block;font-size:10.5px;color:var(--muted,#938594);line-height:1.5;',
+  '  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+  '.biome-ok{margin-left:auto;flex:none;font-size:13px;color:var(--pink,#cf437c);opacity:0}',
+  '.biome-item.on .biome-ok{opacity:1}',
+  '.biome-ft{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;',
+  '  padding:12px 18px;border-top:1px solid var(--border,#f1dfe8);',
+  '  font-family:var(--mono,monospace);font-size:10.5px;color:var(--muted,#938594)}',
+  '.biome-ft b{color:var(--pink,#cf437c);font-weight:600}',
+  '.biome-trigger{color:var(--dim,#60535f)}',
+  '#sceneToast{position:fixed;left:50%;bottom:26px;z-index:99;pointer-events:none;',
+  '  transform:translate(-50%,14px);opacity:0;transition:opacity .24s ease,transform .24s ease;',
+  '  padding:9px 16px;border-radius:99px;background:rgba(51,43,54,.90);color:#fff;',
+  '  font-family:var(--mono,monospace);font-size:11.5px;box-shadow:0 10px 30px rgba(90,56,78,.24)}',
+  '#sceneToast.show{opacity:1;transform:translate(-50%,0)}',
+  '.biome-fab{position:fixed;right:18px;bottom:18px;z-index:62;width:42px;height:42px;border-radius:12px;',
+  '  display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--pink,#cf437c);',
+  '  border:1px solid var(--border-hi,#e3c1d4);box-shadow:0 8px 24px rgba(120,70,100,.18);',
+  '  font-size:17px;transition:transform .18s var(--ease,ease),box-shadow .18s var(--ease,ease)}',
+  '.biome-fab:hover{transform:translateY(-3px) rotate(-8deg);box-shadow:0 12px 30px rgba(120,70,100,.26)}',
+  '.biome-fab::after{content:"环境";position:absolute;right:50px;top:50%;transform:translateY(-50%);',
+  '  white-space:nowrap;font-family:var(--mono,monospace);font-size:10.5px;padding:5px 9px;border-radius:6px;',
+  '  background:rgba(51,43,54,.90);color:#fff;opacity:0;pointer-events:none;transition:opacity .18s ease}',
+  '.biome-fab:hover::after{opacity:1}',
+  '@media(max-width:720px){.biome-fab{right:14px;bottom:14px;width:38px;height:38px}}',
+  '@media(max-width:520px){.biome-grid{grid-template-columns:1fr}.biome-ft span:last-child{display:none}}'
+  ].join('\n');
+
+  function swatch(b){
+    return 'linear-gradient(180deg,'+rgb(b.sky[0])+' 0%,'+rgb(b.sky[1])+' 57%,'+
+      rgb(b.hillNear)+' 57%,'+rgb(b.grassTop)+' 66%,'+rgb(b.soil)+' 66%,'+rgb(b.soil)+' 100%)';
+  }
+  function toast(msg){
+    if(!tip)return;
+    tip.textContent=msg;tip.classList.add('show');
+    clearTimeout(tipTimer);
+    tipTimer=setTimeout(function(){tip.classList.remove('show')},1700);
+  }
+  function renderPicker(){
+    if(!grid)return;
+    var h='',i;
+    for(i=0;i<B.length;i++){
+      var b=B[i];
+      h+='<button class="biome-item'+(b===cur?' on':'')+'" data-id="'+b.id+'" type="button">'+
+         '<span class="biome-sw" style="background:'+swatch(b)+'"></span>'+
+         '<span class="biome-tx"><b>'+b.icon+' '+b.name+'</b><small>'+b.desc+'</small></span>'+
+         '<span class="biome-ok">✓</span></button>';
+    }
+    grid.innerHTML=h;
+    var c=document.getElementById('biomeCur');
+    if(c)c.textContent=cur.icon+' '+cur.name;
+  }
+  function openPicker(){
+    if(!modal)return;
+    renderPicker();modal.hidden=false;
+    if(document.body&&document.body.classList)document.body.classList.add('no-scroll');
+  }
+  function closePicker(){
+    if(modal)modal.hidden=true;
+    if(document.body&&document.body.classList)document.body.classList.remove('no-scroll');
+  }
+  function find(id){
+    for(var i=0;i<B.length;i++)if(B[i].id===id)return B[i];
+    return null;
+  }
+  function setBiome(id,quiet){
+    var b=find(id);if(!b)return;
+    cur=b;idx=B.indexOf(b);
+    try{localStorage.setItem('mc-scene-biome',b.id);}catch(e){}
+    gradCache=null;gradKey='';lastVeil='';
+    if(tint)tint.style.background=rgb(b.tint,b.tintA);
+    var l=document.getElementById('biomeToggleLabel');
+    if(l)l.textContent=b.icon+' '+b.name;
+    var c=document.getElementById('biomeCur');
+    if(c)c.textContent=b.icon+' '+b.name;
+    if(modal&&!modal.hidden)renderPicker();
+    if(W){buildScene();buildStatic();draw();}
+    if(!quiet){
+      if(!reduce&&canvas.style){
+        canvas.style.transition='none';canvas.style.opacity='.4';
+        setTimeout(function(){
+          canvas.style.transition='opacity .55s var(--ease, ease)';canvas.style.opacity='1';
+        },30);
+      }
+      toast(b.icon+' 环境已切换 · '+b.name);
+    }
+  }
+  function next(d){setBiome(B[(idx+(d||1)+B.length)%B.length].id);}
+  function setMode(m){
+    mode=m;
+    var l=document.getElementById('sceneToggleLabel');
+    if(l)l.textContent=['◐ 自动日光','☀ 明媚正午','◑ 暖色夕照'][m];
+    if(W)draw();
+  }
+  function buildUI(){
+    var st=document.createElement('style');
+    st.textContent=CSS;
+    if(document.head)document.head.appendChild(st);
+
+    var toggle=document.getElementById('sceneToggle');
+    var btn=document.createElement('button');
+    btn.className='cmdk-trigger biome-trigger';btn.id='biomeToggle';
+    btn.title='打开环境选择器，也可按 B 键快速轮换';
+    btn.setAttribute('aria-label','切换环境风格');
+    btn.innerHTML='<span id="biomeToggleLabel">✿ 樱花林</span><kbd>B</kbd>';
+    if(toggle&&toggle.parentNode)toggle.parentNode.insertBefore(btn,toggle);
+    btn.addEventListener('click',openPicker);
+    if(toggle)toggle.addEventListener('click',function(){setMode((mode+1)%3);});
+
+    modal=document.createElement('div');
+    modal.className='biome-modal';modal.id='biomeModal';modal.hidden=true;
+    modal.innerHTML=
+      '<div class="biome-backdrop" data-biome-close></div>'+
+      '<div class="biome-card" role="dialog" aria-modal="true" aria-label="切换环境风格">'+
+        '<div class="biome-hd"><div><strong>环境风格<span class="biome-count">'+B.length+' 种</span></strong>'+
+        '<small>BIOME SELECTOR · 即时切换</small></div>'+
+        '<button class="biome-x" id="biomeClose" aria-label="关闭" type="button">✕</button></div>'+
+        '<div class="biome-grid" id="biomeGrid"></div>'+
+        '<div class="biome-ft"><span>当前 <b id="biomeCur">—</b></span>'+
+        '<span>B 下一个 · Shift B 上一个 · S 光线 · Esc 关闭</span></div>'+
+      '</div>';
+    document.body.appendChild(modal);
+    grid=document.getElementById('biomeGrid');
+    grid.addEventListener('click',function(e){
+      var it=e.target&&e.target.closest?e.target.closest('.biome-item'):null;
+      if(it)setBiome(it.getAttribute('data-id'));
+    });
+    modal.addEventListener('click',function(e){
+      if(!e.target)return;
+      if((e.target.hasAttribute&&e.target.hasAttribute('data-biome-close'))||e.target.id==='biomeClose')closePicker();
+    });
+
+    tint=document.createElement('div');tint.id='sceneTint';
+    tint.style.cssText='position:fixed;inset:0;z-index:0;pointer-events:none;transition:background .8s linear';
+    if(veil&&veil.parentNode)veil.parentNode.insertBefore(tint,veil.nextSibling);
+    else document.body.appendChild(tint);
+
+    tip=document.createElement('div');tip.id='sceneToast';
+    document.body.appendChild(tip);
+
+    var fab=document.createElement('button');
+    fab.className='biome-fab';fab.id='biomeFab';fab.type='button';
+    fab.title='切换环境风格（B 键）';
+    fab.setAttribute('aria-label','切换环境风格');
+    fab.innerHTML='◈';
+    fab.addEventListener('click',openPicker);
+    document.body.appendChild(fab);
+
+    window.addEventListener('storage',function(e){
+      if(e&&e.key==='mc-scene-biome'&&e.newValue&&e.newValue!==cur.id)setBiome(e.newValue,true);
+    });
+
+    document.addEventListener('keydown',function(e){
+      if(!e.key)return;
+      if(e.key==='Escape'&&modal&&!modal.hidden){closePicker();return;}
+      var tag=(document.activeElement&&document.activeElement.tagName)||'';
+      if(/INPUT|TEXTAREA/.test(tag)||e.ctrlKey||e.metaKey||e.altKey)return;
+      var k=e.key.toLowerCase();
+      if(k==='b'){e.preventDefault();next(e.shiftKey?-1:1);}
+      else if(k==='s'){e.preventDefault();setMode((mode+1)%3);}
+    });
+
+    window.MCScene={
+      list:B.map(function(b){return {id:b.id,name:b.name,icon:b.icon,desc:b.desc};}),
+      get:function(){return cur.id;},
+      set:function(id){setBiome(id);},
+      next:next,open:openPicker,close:closePicker,
+      light:function(){return mode;},setLight:setMode
+    };
+  }
+
+  /* ---------------- boot ---------------- */
+  time=CYCLE*.25;
+  buildUI();
+  var saved=null;
+  try{saved=localStorage.getItem('mc-scene-biome');}catch(e){}
+  setBiome(saved||B[0].id,true);
+  resize();
+  start();
+
+  document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
+  window.addEventListener('resize',function(){
+    if(rafResize)cancelAnimationFrame(rafResize);
+    rafResize=requestAnimationFrame(function(){rafResize=null;resize();});
+  });
+})();
+</script>
+</body>
+</html>
